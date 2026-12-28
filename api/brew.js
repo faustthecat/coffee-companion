@@ -25,7 +25,7 @@ Výstup musí být praktický, v češtině. Dávka a voda musí být konzistent
       method:"POST",
       headers:{ "Authorization":`Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type":"application/json" },
       body:JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-6.3-astra",
+        model: process.env.OPENAI_MODEL || "gpt-6.1-terra",
         instructions,
         input,
         text:{ format:{ type:"json_schema", name:"coffee_recipe", strict:true, schema } },
