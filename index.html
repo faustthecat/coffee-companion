@@ -32,6 +32,23 @@ header{margin-bottom:13px;align-items:center}.wordmark{font:800 19px/1 Arial,Hel
 .note,.sub{font-family:Arial,Helvetica,sans-serif;color:#687078}.note{font-size:11px}.sub{font-size:12px}.ai-badge{font:700 9px Arial,Helvetica,sans-serif;color:#687078;letter-spacing:.08em}.dot{background:#70B98A}.result{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}.result h2{font-size:27px}.metrics{gap:8px;margin:18px 0}.metric{border-radius:16px;padding:13px;background:#F7F9FB;border:1px solid #EEF0F2}.metric:nth-child(1){background:#EAF5FC}.metric:nth-child(2){background:#FCEEF2}.metric:nth-child(3){background:#FDF8DA}.metric:nth-child(4){background:#EEF8E9}.metric small{font:700 9px Arial,Helvetica,sans-serif;letter-spacing:.08em;color:#5C646B}.metric strong{font:800 25px Arial,Helvetica,sans-serif;letter-spacing:-.05em}.metric span{font-size:10px}.ai-note{background:#F2F5F7;color:#424A50;border-radius:14px;padding:14px;font-size:12px;border-left:4px solid #B9DFF7}.recipe-columns{gap:20px}.recipe-columns h3{font-size:18px}.steps li{font-size:12px;border-bottom:1px solid #ECEFF1}.steps li:before{content:counter(s);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#B9DFF7;color:#101214;font-size:11px}.steps li:nth-child(5n+2):before{background:#F6C2D0}.steps li:nth-child(5n+3):before{background:#C5C7CB}.steps li:nth-child(5n+4):before{background:#F9E99A}.steps li:nth-child(5n):before{background:#C7E7B8}.taste-tags span{background:#F0F3F6;color:#4D565E}.feedback{border-top:1px solid var(--line)}.feedback p{font-size:19px}.journal-note{background:#FAFBFC;border-color:#E4E8EB;font:13px Arial,Helvetica,sans-serif}.historyrow{border-color:#E6E9EC}.historyopen{padding:15px 3px}.historyopen b{font:700 14px Arial,Helvetica,sans-serif}.historyopen .meta{font-size:11px}.historyopen .arrow{font-size:23px}.journal-detail{background:#FAFBFC;border:1px solid #E8EBEE;border-radius:18px;padding:17px}.detail-top h3{font-size:23px}.detail-grid{gap:8px}.detail-cell{border-radius:13px;padding:12px;background:#F1F4F7}.detail-cell:nth-child(1){background:#EAF5FC}.detail-cell:nth-child(2){background:#FCEEF2}.detail-cell:nth-child(3){background:#FDF8DA}.detail-cell:nth-child(4){background:#EEF8E9}.detail-cell small{font:700 9px Arial,Helvetica,sans-serif;letter-spacing:.07em}.detail-cell strong{font:800 20px Arial,Helvetica,sans-serif}.detail-section h4{font-size:16px}.detail-section p,.detail-steps{font:12px/1.55 Arial,Helvetica,sans-serif;color:#505960}.secondary{border-radius:13px;border-color:#DDE2E6;font:700 12px Arial,Helvetica,sans-serif}.dangerlink{font:700 11px Arial,Helvetica,sans-serif}.gearitem{border-bottom:1px solid #E8EBEE;padding:15px 3px}.gearitem b{font:700 15px Arial,Helvetica,sans-serif}.gearitem small{font-size:11px}.footer{font:700 9px Arial,Helvetica,sans-serif;letter-spacing:.13em;color:#9AA1A7;margin-top:38px}
 @media(max-width:540px){.app{padding-left:16px;padding-right:16px}.hero{grid-template-columns:1fr 1fr;min-height:158px}.hero-illustration{min-height:158px}.hero-copy{padding-right:10px}.hero-copy h1{font-size:29px}.hero-copy p{font-size:11px}.formgrid{gap:12px 9px}.field.full{grid-column:1/-1}.nav{gap:10px}.nav button{font-size:12px;padding-left:7px;padding-right:7px}.metrics{grid-template-columns:repeat(2,1fr)}}
 
+
+/* Refined form surfaces: rainbow is an accent, not a field background. */
+.field:nth-child(3n+1):not(.full){background:transparent!important}
+.field{background:transparent!important}
+.field input,.field select,.field textarea{background:#FFFFFF!important;border:1px solid #E5E8EB!important;border-radius:14px!important;padding:13px 14px!important;box-shadow:none!important}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(185,223,247,.45)!important;outline-offset:1px;border-color:#B9DFF7!important}
+.field textarea{background:#FFFFFF!important}
+.metric,.detail-cell{background:#FFFFFF!important;border:1px solid #E9ECEF!important}
+.metric{position:relative;overflow:hidden}
+.metric:before{content:"";display:block;height:3px;position:absolute;top:0;left:0;right:0;background:var(--rainbow)}
+.detail-cell{border-left:3px solid #DDE3E8!important}
+.detail-cell:nth-child(1){border-left-color:#B9DFF7!important}
+.detail-cell:nth-child(2){border-left-color:#F6C2D0!important}
+.detail-cell:nth-child(3){border-left-color:#F9E99A!important}
+.detail-cell:nth-child(4){border-left-color:#C7E7B8!important}
+.ai-note{background:#FFFFFF!important;border:1px solid #E9ECEF!important;border-left:3px solid #D8C8F1!important;color:#424A50!important}
+
 </style></head>
 <body><main class="app">
 <header><div class="wordmark">COFFEE COMPANION<span>®</span></div><div class="topnote">PŘÍPRAVA KÁVY</div></header>
