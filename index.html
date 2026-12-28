@@ -2,10 +2,10 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F4F1E8"><meta name="description" content="Osobní AI průvodce přípravou výběrové kávy.">
+<meta name="theme-color" content="#F4F1E8"><meta name="description" content="Jednoduché recepty na přípravu kávy.">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-192.png"><title>Coffee Companion 0.3</title>
 <style>
-:root{color-scheme:light;--paper:#F4F1E8;--ink:#28352D;--muted:#788078;--line:#DEDCD1;--sage:#DCE5D8;--sage-deep:#82947D;--butter:#E9D7A7;--clay:#C98D72;--white:#FBFAF6;--serif:Georgia,'Times New Roman',serif}
+:root{color-scheme:light;--paper:#F5F2EA;--ink:#303B33;--muted:#858B80;--line:#E4E0D6;--sage:#DDE7D8;--sage-deep:#91A18C;--butter:#F0E2B9;--clay:#D5A18B;--white:#FCFAF5;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
 .app{max-width:760px;margin:auto;padding:calc(22px + env(safe-area-inset-top)) 22px calc(42px + env(safe-area-inset-bottom))}
 header{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}.wordmark{font:600 19px var(--serif);letter-spacing:-.03em}.wordmark span{color:var(--sage-deep)}.topnote{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
@@ -20,33 +20,33 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 @media(max-width:540px){.hero{grid-template-columns:1fr .65fr;gap:8px}.hero-art{height:145px}.hero h1{font-size:48px}.formgrid{gap:16px 12px}.metrics{grid-template-columns:repeat(2,1fr)}.recipe-columns{grid-template-columns:1fr;gap:18px}.nav{gap:18px}.nav button{font-size:12px}}
 </style></head>
 <body><main class="app">
-<header><div class="wordmark">coffee<span>.</span>companion</div><div class="topnote">BREW JOURNAL · 01</div></header>
-<section class="hero"><div><div class="kicker">A little ritual, better coffee</div><h1>Find your<br><i>perfect cup.</i></h1><p>Osobní průvodce výběrovou kávou. Zná tvoje vybavení, učí se tvůj vkus a hledá nejlepší recept pro každé zrno.</p></div><div class="hero-art"><div class="cup"><div class="coffee"></div></div><div class="steam">〰</div></div></section>
-<nav class="nav"><button class="active" data-tab="brew">Nová příprava</button><button data-tab="gear">Moje výbava</button><button data-tab="journal">Deník</button></nav>
+<header><div class="wordmark">coffee<span>.</span>companion</div><div class="topnote">KÁVOVÝ DENÍK</div></header>
+<section class="hero"><div><div class="kicker">COFFEE COMPANION</div><h1>Káva<br><i>podle tebe.</i></h1><p>Zadej kávu a množství. Vyber si metodu, nebo ji nech doporučit.</p></div><div class="hero-art"><div class="cup"><div class="coffee"></div></div><div class="steam">〰</div></div></section>
+<nav class="nav"><button class="active" data-tab="brew">Připravit</button><button data-tab="gear">Výbava</button><button data-tab="journal">Deník</button></nav>
 <section id="brew" class="section active">
-<div class="section-head"><h2>Let's brew.</h2><span>01 / RECIPE</span></div>
+<div class="section-head"><h2>Nová příprava</h2><span>01</span></div>
 <div class="formgrid">
 <div class="field"><label>Kolik chceš připravit?</label><input id="volume" type="number" min="80" max="1200" value="250"></div>
-<div class="field"><label>Objem v</label><select id="unit"><option value="ml">mililitrech</option><option value="g">gramech vody</option></select></div>
-<div class="field full"><label>Jakou kávu máš?</label><input id="coffeeName" placeholder="Např. Ethiopia Guji · April Coffee"></div>
-<div class="field full"><label>Co víš o zrnu? <span style="font-weight:400">(klidně vlož celý popis z balíčku)</span></label><textarea id="coffeeDetails" placeholder="Původ, region, odrůda, zpracování, nadmořská výška, chuťové tóny, pražení…"></textarea><p class="note">AI zkusí z popisu vytěžit relevantní informace. Neznámé údaje nebude vydávat za fakta.</p></div>
+<div class="field"><label>Jednotka</label><select id="unit"><option value="ml">mililitrech</option><option value="g">gramech vody</option></select></div>
+<div class="field full"><label>Název kávy</label><input id="coffeeName" placeholder="Např. Ethiopia Guji · April Coffee"></div>
+<div class="field full"><label>Informace z obalu</label><textarea id="coffeeDetails" placeholder="Původ, region, odrůda, zpracování, nadmořská výška, chuťové tóny, pražení…"></textarea><p class="note">Vlož popis kávy nebo vyplň jen to, co znáš.</p></div>
 <div class="field"><label>Pražení</label><div class="seg" id="roast"><button class="active" data-value="light">Světlé</button><button data-value="medium">Střední</button><button data-value="dark">Tmavé</button><button data-value="unknown">Nevím</button></div></div>
-<div class="field"><label>Chuťový cíl</label><select id="goal"><option value="balanced">Vyvážená a sladká</option><option value="sweet">Co nejsladší</option><option value="bright">Jiskrná a ovocná</option><option value="body">Plnější tělo</option><option value="clean">Čistá a jemná</option></select></div>
-<div class="field full"><label>Metoda</label><select id="method"><option value="auto">Nech AI vybrat podle kávy a objemu</option><option value="V60">Hario V60</option><option value="Moccamaster">Moccamaster</option><option value="Moka pot">Moka konvička</option><option value="Vacuum pot">Vacuum pot</option><option value="Chemex">Chemex</option><option value="Kalita">Kalita</option><option value="AeroPress">AeroPress</option></select></div>
-<div class="field full"><label>Jakou máš vodu / další poznámky? <span style="font-weight:400">(nepovinné)</span></label><input id="water" placeholder="Např. filtrovaná, měkká voda…"></div>
+<div class="field"><label>Chuť</label><select id="goal"><option value="balanced">Vyvážená a sladká</option><option value="sweet">Co nejsladší</option><option value="bright">Jiskrná a ovocná</option><option value="body">Plnější tělo</option><option value="clean">Čistá a jemná</option></select></div>
+<div class="field full"><label>Způsob přípravy</label><select id="method"><option value="auto">Doporučit metodu</option><option value="V60">Hario V60</option><option value="Moccamaster">Moccamaster</option><option value="Moka pot">Moka konvička</option><option value="Vacuum pot">Vacuum pot</option><option value="Chemex">Chemex</option><option value="Kalita">Kalita</option><option value="AeroPress">AeroPress</option></select></div>
+<div class="field full"><label>Voda a poznámky (nepovinné)</label><input id="water" placeholder="Např. filtrovaná, měkká voda…"></div>
 </div>
-<div class="actionrow"><button class="primary" id="brewBtn">Navrhnout recept ↗</button><span class="ai-badge"><i class="dot"></i> AI BARISTA</span></div><p class="note" id="status">AI vyhodnotí kávu, metodu i tvůj mlýnek. Vyžaduje nastavený OPENAI_API_KEY na Vercelu.</p>
+<div class="actionrow"><button class="primary" id="brewBtn">Vytvořit recept</button></div><p class="note" id="status">Vyplň údaje a klepni na Vytvořit recept.</p>
 <div id="result" class="result">
-<div class="result-head"><div><div class="ai-badge"><i class="dot"></i><span id="sourceLabel">AI RECOMMENDATION</span></div><h2 id="recipeTitle">V60 · sweet & clear</h2><p class="sub" id="recipeSub"></p></div><div class="topnote" id="ratioLabel">1 : 16</div></div>
+<div class="result-head"><div><div class="ai-badge"><i class="dot"></i><span id="sourceLabel">RECEPT</span></div><h2 id="recipeTitle">V60 · sweet & clear</h2><p class="sub" id="recipeSub"></p></div><div class="topnote" id="ratioLabel">1 : 16</div></div>
 <div class="metrics"><div class="metric"><small>Káva</small><strong id="dose">15 g</strong><span>čerstvě namlít</span></div><div class="metric"><small>Voda</small><strong id="waterDose">250 g</strong><span>celkem</span></div><div class="metric"><small>C3S Max</small><strong id="grind">18</strong><span>orientační kliky</span></div><div class="metric"><small>Teplota</small><strong id="temp">94°</strong><span id="time">3 min</span></div></div>
 <div class="ai-note" id="reason"></div>
-<div class="recipe-columns"><div><h3>How to brew</h3><ol class="steps" id="steps"></ol></div><div><h3>What to expect</h3><p class="sub" id="flavour"></p><h3 style="margin-top:25px">Dial it in</h3><p class="sub" id="adjust"></p><div class="taste-tags" id="tags"></div></div></div>
-<div class="feedback"><p>How did it taste?</p><div class="seg" id="rating"><button data-value="Too sour">Moc kyselá</button><button data-value="Too bitter">Moc hořká</button><button data-value="Too weak">Slabá</button><button data-value="Perfect">Skvělá</button></div><textarea id="brewNote" class="journal-note" placeholder="Tvoje poznámka k chuti, vodě nebo přípravě… (nepovinné)"></textarea><button class="textbutton" id="save">Uložit do deníku</button></div>
+<div class="recipe-columns"><div><h3>Postup</h3><ol class="steps" id="steps"></ol></div><div><h3>Chuť</h3><p class="sub" id="flavour"></p><h3 style="margin-top:25px">Doladění</h3><p class="sub" id="adjust"></p><div class="taste-tags" id="tags"></div></div></div>
+<div class="feedback"><p>Jak chutnala?</p><div class="seg" id="rating"><button data-value="Too sour">Moc kyselá</button><button data-value="Too bitter">Moc hořká</button><button data-value="Too weak">Slabá</button><button data-value="Perfect">Skvělá</button></div><textarea id="brewNote" class="journal-note" placeholder="Tvoje poznámka k chuti, vodě nebo přípravě… (nepovinné)"></textarea><button class="textbutton" id="save">Uložit do deníku</button></div>
 </div>
 </section>
-<section id="gear" class="section"><div class="section-head"><h2>Your toolkit.</h2><span>02 / EQUIPMENT</span></div><p class="sub">Recepty jsou přizpůsobené tvému domácímu vybavení.</p><div id="gearList"></div><div class="ai-note">Mlýnek: Timemore Chestnut C3S Max. Kliky jsou orientační startovní bod. Přesné nastavení závisí na bodu nula, stáří kamenů a konkrétní kávě.</div></section>
-<section id="journal" class="section"><div class="section-head"><h2>The journal.</h2><span>03 / YOUR TASTES</span></div><p class="sub">Přípravy a chuťové poznámky zůstávají uložené v tomto zařízení.</p><div id="history"><p class="note">Tvůj deník zatím čeká na první šálek.</p></div><div id="journalDetail" class="journal-detail" aria-live="polite"></div></section>
-<div class="footer">SLOW COFFEE · GOOD DAYS · COFFEE COMPANION</div>
+<section id="gear" class="section"><div class="section-head"><h2>Výbava</h2><span>02</span></div><div id="gearList"></div><div class="ai-note">Mlýnek: Timemore Chestnut C3S Max. Počet kliků ber jako výchozí hodnotu a uprav podle chuti.</div></section>
+<section id="journal" class="section"><div class="section-head"><h2>Deník</h2><span>03</span></div><p class="sub">Uložené přípravy v tomto zařízení.</p><div id="history"><p class="note">Tvůj deník zatím čeká na první šálek.</p></div><div id="journalDetail" class="journal-detail" aria-live="polite"></div></section>
+<div class="footer">COFFEE COMPANION</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);let roast="light",recipe=null,feedback="";
@@ -64,10 +64,10 @@ function fallback(){
  const steps=["Připrav vybavení a propláchni papírový filtr, pokud ho metoda používá.","Navaž kávu a namel ji na doporučenou hrubost.","Proveď extrakci podle zvolené metody; sleduj čas a rovnoměrné nasycení kávy.","Ochutnej po mírném zchladnutí a dolaď mletí podle výsledku."];
  return {method:m,style:"balanced",summary:"Výchozí recept podle objemu a pražení. AI není připojena – jde o základní profil.",coffee_g:coffee,water_g:volume,grind_clicks:grind,temperature_c:temp||90,brew_time:time,reason:"Jde o orientační výchozí recept. Pro doporučení zohledňující konkrétní zrno přidej OPENAI_API_KEY do Vercelu.",steps,expected_cup:"Chuť bude záviset na zrnu, vodě a přesnosti přípravy.",dial_in:"Příliš kyselá: zkus jemnější mletí. Příliš hořká: zkus hrubší mletí.",flavour_notes:["výchozí recept"]};
 }
-$("brewBtn").onclick=async()=>{const btn=$("brewBtn");btn.disabled=true;btn.textContent="Přemýšlím nad receptem…";$("status").textContent="Analyzuji zrno a hledám vhodnou extrakci…";
+$("brewBtn").onclick=async()=>{const btn=$("brewBtn");btn.disabled=true;btn.textContent="Vytvářím recept…";$("status").textContent="Analyzuji zrno a hledám vhodnou extrakci…";
  const payload={volume_ml:Number($("volume").value),unit:$("unit").value,coffee_name:$("coffeeName").value,coffee_details:$("coffeeDetails").value,roast,goal:$("goal").value,method:$("method").value,water:$("water").value,equipment,grinder:"Timemore Chestnut C3S Max"};
- try{const res=await fetch("/api/brew",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||"AI endpoint není nakonfigurovaný.")}const data=await res.json();render(data.recipe,"AI BARISTA");$("status").textContent="Recept vytvořen podle zadaných informací o kávě."}
- catch(e){render(fallback(),"BASIC RECIPE");$("status").textContent="AI zatím není připojena ("+e.message+"). Zobrazuji orientační základní recept."}
+ try{const res=await fetch("/api/brew",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||"AI endpoint není nakonfigurovaný.")}const data=await res.json();render(data.recipe,"RECEPT");$("status").textContent="Recept vytvořen podle zadaných informací o kávě."}
+ catch(e){render(fallback(),"ZÁKLADNÍ RECEPT");$("status").textContent="Nepodařilo se vytvořit AI recept ("+e.message+"). Zobrazuji základní recept."}
  finally{btn.disabled=false;btn.textContent="Navrhnout recept ↗"}};
 $("rating").querySelectorAll("button").forEach(b=>b.onclick=()=>{feedback=b.dataset.value;$("rating").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b))});
 function readJournal(){try{return JSON.parse(localStorage.getItem("cc-journal")||"[]")}catch{return []}}
