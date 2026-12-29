@@ -1,4 +1,4 @@
-# Coffee Companion 0.5 — Pastel Rainbow Edition
+# Coffee Companion 0.6.3 — Pastel Rainbow Edition
 
 ## Nasazení na Vercel
 1. Nahraď obsah GitHub repozitáře soubory z tohoto ZIPu. Zachovej strukturu složek.
@@ -24,3 +24,13 @@ Deník je nadále uložen lokálně v Safari na konkrétním zařízení. Nejde 
 - Zkontroluj načtené údaje; potom standardně vytvoř recept přes GPT-6.1 Terra.
 - Podporovány jsou pouze HTTPS produktové adresy `www.kofio.cz/kava/...`. Pokud Kofio automatické načítání zablokuje nebo změní strukturu webu, lze údaje stále vložit ručně.
 - API klíč OpenAI zůstává pouze ve Vercel Environment Variables.
+
+
+## Výběr modelu AI (0.6.3)
+- Model vyber přímo ve formuláři nové přípravy.
+- Dostupné modely: `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.2-sol`, `gpt-6.3-astra`.
+- Výchozí model je GPT-6.1 Terra. Volba se ukládá v `localStorage` pod klíčem `cc-ai-model`.
+- Vybraný model se posílá do serverové funkce `api/brew.js`; server povoluje pouze uvedené modely.
+- Použitý model se ukládá také do záznamu deníku.
+- `OPENAI_MODEL` ve Vercelu zůstává záložní výchozí hodnotou, pokud požadavek neobsahuje platný model.
+- API ceny jsou samostatné a závisí na zvoleném modelu.
