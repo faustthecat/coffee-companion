@@ -21,11 +21,15 @@ Grind clicks jsou orientační počet kliků od nulového bodu, ne univerzální
 Výstup musí být praktický, v češtině. Dávka a voda musí být konzistentní; u filtrovaných metod drž typicky poměr 1:15 až 1:17, uprav dle zrna a cíle. Teplota 88–97 °C podle pražení a kávy. Nepředstírej vědeckou přesnost. Kroky musí obsahovat konkrétní dávky vody/časování, pokud to metoda umožňuje. Vrátíš pouze JSON podle schématu.`;
   const input = `Vstup uživatele:\n${JSON.stringify(p, null, 2)}`;
   try {
+    const allowedModels = new Set(["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.3-astra"]);
+    const envModel = process.env.OPENAI_MODEL;
+    const fallbackModel = allowedModels.has(envModel) ? envModel : "gpt-6.1-terra";
+    const requestedModel = typeof p.model === "string" && allowedModels.has(p.model) ? p.model : fallbackModel;
     const response = await fetch("https://api.openai.com/v1/responses", {
       method:"POST",
       headers:{ "Authorization":`Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type":"application/json" },
       body:JSON.stringify({
-        model: process.env.OPENAI_MODEL || "gpt-6.1-terra",
+        model: requestedModel,
         instructions,
         input,
         text:{ format:{ type:"json_schema", name:"coffee_recipe", strict:true, schema } },
